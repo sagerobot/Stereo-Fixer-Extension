@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- left channel: alive -->
+  <rect x="3" y="13" width="8" height="16" rx="2.5" fill="#2ac3a2"/>
+  <!-- right channel: dead, until we copy the other side into it -->
+  <rect x="21" y="13" width="8" height="16" rx="2.5" fill="#2ac3a2" opacity="0.28"/>
+  <!-- the copy -->
+  <path d="M8 10 C 8 4, 24 4, 24 10" fill="none" stroke="#0a84ff"
+        stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M21.5 7.4 L24 10.4 L26.5 7.4" fill="none" stroke="#0a84ff"
+        stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

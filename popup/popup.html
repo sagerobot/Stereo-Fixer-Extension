@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Stereo Fixer</h1>
+    <select id="frames" hidden aria-label="Which frame"></select>
+  </header>
+
+  <!-- live source levels: the diagnostic that says which side is dead -->
+  <section id="meters">
+    <div class="meter">
+      <span class="side">L</span>
+      <div class="track"><i id="barL"></i><u id="peakL"></u></div>
+      <span class="tag" id="tagL"></span>
+    </div>
+    <div class="meter">
+      <span class="side">R</span>
+      <div class="track"><i id="barR"></i><u id="peakR"></u></div>
+      <span class="tag" id="tagR"></span>
+    </div>
+  </section>
+
+  <p id="status" class="status">Looking for video&hellip;</p>
+
+  <!-- shown instead of the controls when audio cannot safely be processed -->
+  <div id="gate" hidden>
+    <p id="gateText" class="warn"></p>
+    <button id="gateGo" class="wide ghost">Enable anyway</button>
+  </div>
+
+  <div id="controls" hidden>
+    <button id="auto" class="wide primary">Auto-fix</button>
+
+    <div id="modes" class="modes">
+      <button data-mode="stereo" class="on">Stereo</button>
+      <button data-mode="mono">Mono</button>
+      <button data-mode="left">L &rarr; Both</button>
+      <button data-mode="right">R &rarr; Both</button>
+      <button data-mode="swap">Swap</button>
+    </div>
+
+    <div class="row">
+      <label for="balance">Balance</label>
+      <input type="range" id="balance" min="-100" max="100" value="0" step="1"
+             title="Double-click to re-centre">
+      <output id="balanceVal">C</output>
+    </div>
+
+    <div class="row">
+      <label for="boost">Boost</label>
+      <input type="range" id="boost" min="50" max="400" value="100" step="5"
+             title="Double-click to return to 100%">
+      <output id="boostVal">100%</output>
+    </div>
+
+    <label class="check">
+      <input type="checkbox" id="autoReset" checked>
+      Auto-reset when the video changes
+    </label>
+
+    <button id="reset" class="wide ghost">Reset</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
