@@ -7,6 +7,8 @@ It is deliberately a *when-it-happens* tool. Nothing is saved, nothing is applie
 automatically, and every page load starts clean. It does not touch a page's audio
 until you open the popup on that page.
 
+![The popup on a video whose right channel is dead: L -> Both is fixing it](docs/images/fixing.webp)
+
 ## Install
 
 1. Go to `about:debugging#/runtime/this-firefox`
@@ -55,6 +57,8 @@ Open the popup while the problem video is playing.
 
 Closing the popup never undoes a fix. Reloading the page does.
 
+![A healthy video: both meters move and Auto-fix says nothing looks broken](docs/images/healthy.webp)
+
 ## Limits worth knowing
 
 - **DRM video cannot be processed at all.** Netflix, Prime Video, Disney+ and
@@ -62,6 +66,9 @@ Closing the popup never undoes a fix. Reloading the page does.
   it. The popup says so instead of silently failing.
 - **Cross-origin media without CORS headers** would go silent if processed, so the
   popup warns and makes you opt in. If you do and the tab goes quiet, reload it.
+
+  ![The opt-in warning for cross-origin media](docs/images/cors-warning.webp)
+
 - A genuinely 1-channel (mono) audio track reads as "R silent" on the meters,
   because the channel splitter treats channels discretely. Mono or L -> Both still
   fixes it correctly.
