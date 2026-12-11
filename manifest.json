@@ -1,17 +1,20 @@
 {
   "manifest_version": 2,
   "name": "Stereo Fixer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Fix a video that only plays sound out of one speaker.",
   "browser_specific_settings": {
     "gecko": {
       "id": "stereo-fixer@sager.local",
-      "strict_min_version": "115.0",
+      "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": [
           "none"
         ]
       }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
     }
   },
   "permissions": [
